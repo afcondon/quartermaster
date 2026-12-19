@@ -6,7 +6,7 @@ module Quartermaster.Report (renderVerify, renderBuild, renderPublish) where
 
 import Prelude
 
-import Bosun.Atoms (unAbsPath, unHost)
+import Bosun.Atoms (renderLocality, unAbsPath)
 import Data.Array as A
 import Data.Foldable (intercalate)
 import Data.Maybe (Maybe(..))
@@ -31,11 +31,7 @@ renderVerify = case _ of
         "  ✗ " <> label v <> "\n"
           <> intercalate "\n" (map (("      - " <> _) <<< findingText) v.findings)
 
-  label v = hostTag v.requirement.host <> v.requirement.service
-
-  hostTag = case _ of
-    Just h -> "[" <> unHost h <> "] "
-    Nothing -> ""
+  label v = "[" <> renderLocality v.requirement.locality <> "] " <> v.requirement.service
 
   findingText = case _ of
     RuntimeMissing rt -> "runtime not on this host: " <> runtimeLabel rt <> " (install it — Quartermaster's job)"

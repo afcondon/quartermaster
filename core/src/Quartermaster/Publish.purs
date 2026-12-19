@@ -14,7 +14,7 @@
 -- | The PLAN is pure (the command strings), like Bosun's `applyScript`; running it
 -- | is the effectful CLI edge (`Quartermaster.CLI.Publish`) — and gated, since a
 -- | publish is outward. Unlike a build, a publish runs on the LOCAL machine (the
--- | one holding wrangler + CF auth), not the service's `host` (which is
+-- | one holding wrangler + CF auth), not the service's host (which is
 -- | `cloudflare`, the serving substrate, not an ssh target), so there is no
 -- | Target/ssh wrapping here.
 module Quartermaster.Publish
@@ -26,7 +26,7 @@ module Quartermaster.Publish
 
 import Prelude
 
-import Bosun.Atoms (Host, unAbsPath, unUrl)
+import Bosun.Atoms (Locality, unAbsPath, unUrl)
 import Bosun.Executor (Executor(..))
 import Bosun.Publish (PublishChannel(..))
 import Bosun.Service (ServiceInstance)
@@ -42,7 +42,7 @@ import Data.String (Pattern(..), split, stripPrefix)
 -- | Go twin with no decoding — the `BuildStep` discipline.
 type PublishStep =
   { service :: String
-  , host :: Maybe Host
+  , locality :: Locality
   , channel :: String
   , dest :: String
   , url :: String
@@ -59,7 +59,7 @@ publishPlan :: Array ServiceInstance -> Array PublishStep
 publishPlan = A.mapMaybe step
   where
   step si = case si.executor of
-    StaticCDN cdn -> Just (stepFor si.localName si.host cdn.publish (unUrl cdn.url))
+    StaticCDN cdn -> Just (stepFor si.localName si.locality cdn.publish (unUrl cdn.url))
     _ -> Nothing
 
 -- | Whether a step is actually automated by this verb (has commands to run) —
@@ -67,8 +67,8 @@ publishPlan = A.mapMaybe step
 automated :: PublishStep -> Boolean
 automated = not <<< A.null <<< _.commands
 
-stepFor :: String -> Maybe Host -> PublishChannel -> String -> PublishStep
-stepFor service host chan url = case chan of
+stepFor :: String -> Locality -> PublishChannel -> String -> PublishStep
+stepFor service locality chan url = case chan of
   -- The MVP channel. Three provisioning steps, in order:
   --   1. ensure the Pages project exists — `wrangler pages deploy` does NOT
   --      auto-create it (a first publish fails "project does not exist"), and
@@ -94,7 +94,7 @@ stepFor service host chan url = case chan of
     let stage = "/tmp/qm-publish-" <> r.cfProject
     in
       { service
-      , host
+      , locality
       , channel: "cloudflare-pages-wrangler"
       , dest: r.cfProject
       , url
@@ -111,13 +111,13 @@ stepFor service host chan url = case chan of
   -- Recognised, not yet automated (git-push channels): no commands, so the report
   -- names the gap instead of silently skipping.
   CloudflarePagesGit r ->
-    unsupported service host "cloudflare-pages-git" r.cfProject url
+    unsupported service locality "cloudflare-pages-git" r.cfProject url
   GitHubPagesRepoDir _ ->
-    unsupported service host "github-pages-repo-dir" "(git push)" url
+    unsupported service locality "github-pages-repo-dir" "(git push)" url
 
-unsupported :: String -> Maybe Host -> String -> String -> String -> PublishStep
-unsupported service host channel dest url =
-  { service, host, channel, dest, url, commands: [], domainAttach: Nothing }
+unsupported :: String -> Locality -> String -> String -> String -> PublishStep
+unsupported service locality channel dest url =
+  { service, locality, channel, dest, url, commands: [], domainAttach: Nothing }
 
 -- | The bare host of a URL — strip the scheme and any path, so `url`
 -- | (`https://liquid-purescript.hylograph.net`) becomes the custom-domain name

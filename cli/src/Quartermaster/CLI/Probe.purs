@@ -13,7 +13,7 @@ module Quartermaster.CLI.Probe (probeRequirement, runOn) where
 
 import Prelude
 
-import Bosun.Atoms (unAbsPath)
+import Bosun.Atoms (lockedHost, unAbsPath)
 import Bosun.Target (ExecLoc(..), Target, TargetMap, resolveTarget, unSshDest)
 import Data.Foldable (foldMap)
 import Data.Maybe (Maybe(..))
@@ -31,7 +31,7 @@ sh = runEffectFn1 shProbeImpl
 
 probeRequirement :: TargetMap -> Requirement -> Effect ProbeOutcome
 probeRequirement tmap req = do
-  let target = resolveTarget tmap req.host
+  let target = resolveTarget tmap (lockedHost req.locality)
   rt <- probeRuntime target (probeSpec req.runtime)
   cwdOk <- case req.cwd of
     Nothing -> pure true

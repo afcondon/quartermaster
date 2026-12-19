@@ -26,7 +26,7 @@
 #   usage   — no-args and unknown-verb (the same pure `usage` value both emit)
 #
 # Output ordering is made deterministic in the pure core (Verify.requirementsOf
-# sorts by host,service), so a passing diff proves the BEAM column matches node
+# sorts by locality,service), so a passing diff proves the BEAM column matches node
 # exactly — not merely "same set, different order".
 #
 # ADDING OR CHANGING A VERB REQUIRES A CONFORMANCE CASE HERE — the same discipline

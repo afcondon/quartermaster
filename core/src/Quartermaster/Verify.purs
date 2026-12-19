@@ -16,7 +16,7 @@ module Quartermaster.Verify
 
 import Prelude
 
-import Bosun.Atoms (AbsPath, Host)
+import Bosun.Atoms (AbsPath, Locality)
 import Bosun.Executor as Executor
 import Bosun.Service (ServiceInstance)
 import Data.Array as A
@@ -26,12 +26,12 @@ import Quartermaster.Runtime (ProbeSpec(..), Runtime, probeSpec, runtimeOfExecut
 
 -- | What one declared service needs of its host: the runtime to launch it, and
 -- | (for a `Process`) the working directory that must exist. Keyed by the
--- | service's `localName` and tagged with its `host`, so the report reads per
--- | host. One per ingested facet (a 2-facet service yields 2 requirements —
+-- | service's `localName` and tagged with its `locality` (one host, or every
+-- | machine), so the report reads per host. One per ingested facet (a 2-facet service yields 2 requirements —
 -- | each host runs one; reconcile-dedup is a later refinement).
 type Requirement =
   { service :: String
-  , host :: Maybe Host
+  , locality :: Locality
   , runtime :: Runtime
   , cwd :: Maybe AbsPath
   }
@@ -39,17 +39,17 @@ type Requirement =
 -- | Derive the requirements from ingested instances (compose ∪ registry). Pure —
 -- | no probing here; just "what would each host need."
 -- |
--- | Sorted by (host, service): the ingested order follows `Foreign.Object`
+-- | Sorted by (locality, service): the ingested order follows `Foreign.Object`
 -- | iteration, which is insertion-order under node but unordered under Go
 -- | (a backend-go build over a Go map). A defined total order makes the report
 -- | deterministic across both runtimes — the same reason Bosun sorts its drift
 -- | report by id — and reads better, grouped per host and alphabetical within.
 requirementsOf :: Array ServiceInstance -> Array Requirement
-requirementsOf = A.sortWith (\r -> Tuple r.host r.service) <<< map req
+requirementsOf = A.sortWith (\r -> Tuple r.locality r.service) <<< map req
   where
   req si =
     { service: si.localName
-    , host: si.host
+    , locality: si.locality
     , runtime: runtimeOfExecutor si.executor
     , cwd: cwdOf si.executor
     }

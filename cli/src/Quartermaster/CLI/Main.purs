@@ -24,7 +24,7 @@ import Prelude
 
 import Bosun.Adapters.Compose (ingestCompose)
 import Bosun.Adapters.Registry (ingestRegistry)
-import Bosun.Atoms (mkHost, unHost)
+import Bosun.Atoms (lockedHost, mkHost, unHost)
 import Bosun.Target (defaultTargets, isRemote, resolveTarget)
 import Data.Array as A
 import Data.Foldable (intercalate)
@@ -238,7 +238,7 @@ runBuild opts composePath registryPath = do
         <> (if okN == A.length results then "." else " — see failures above."))
   where
   runOne step = do
-    let target = resolveTarget defaultTargets step.host
+    let target = resolveTarget defaultTargets (lockedHost step.locality)
     log ("▶ " <> step.service <> " → " <> step.image <> (if isRemote target then "  (on " <> target.address <> ")" else ""))
     log ("  $ " <> buildInvocation target opts.push step)
     ok <- runBuildStep target opts.push step

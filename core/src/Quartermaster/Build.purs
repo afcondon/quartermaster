@@ -16,7 +16,7 @@ module Quartermaster.Build
 
 import Prelude
 
-import Bosun.Atoms (Host, unAbsPath)
+import Bosun.Atoms (Locality, unAbsPath)
 import Bosun.Executor (BuildContext(..), ContainerSpec(..), Executor(..))
 import Bosun.Service (ServiceInstance)
 import Bosun.Target (ExecLoc(..), Target, unSshDest)
@@ -26,15 +26,15 @@ import Data.Foldable (foldMap, intercalate)
 import Data.Maybe (Maybe(..), fromMaybe, maybe)
 import Data.Tuple (Tuple(..))
 
--- | One service to build+ship: the host it builds ON (the build target — its
--- | context lives there and, for a host-local registry, so must the push), its
+-- | One service to build+ship: where it builds (its locality: the build target
+-- | — its context lives there and, for a host-local registry, so must the push), its
 -- | source context, the target image ref, and the ordered commands that realise
 -- | it (`docker build … -t <image>` then `docker push <image>`). All-string, so
 -- | it crosses to the exec edge / a Go twin with no decoding (the applyScript
 -- | discipline).
 type BuildStep =
   { service :: String
-  , host :: Maybe Host
+  , locality :: Locality
   , context :: String
   , image :: String
   , commands :: Array String
@@ -63,7 +63,7 @@ buildPlan registry pin = A.mapMaybe step
         in
           Just
             { service: si.localName
-            , host: si.host
+            , locality: si.locality
             , context: bc.context
             , image
             , commands:
