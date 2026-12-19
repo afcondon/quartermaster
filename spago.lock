@@ -712,6 +712,9 @@
       "bosun-protocol": {
         "path": "../bosun/protocol"
       },
+      "bosun-state": {
+        "path": "../purescript-bosun-state"
+      },
       "hawser": {
         "path": "../../purescript-hylograph-libs/purescript-hawser"
       }
@@ -792,6 +795,7 @@
         "argonaut-core",
         "arrays",
         "bosun-protocol",
+        "bosun-state",
         "codec",
         "codec-argonaut",
         "either",
@@ -809,13 +813,22 @@
       "type": "local",
       "path": "../bosun/protocol",
       "dependencies": [
-        "argonaut-core",
         "codec-argonaut",
+        "maybe",
+        "prelude",
+        "profunctor"
+      ]
+    },
+    "bosun-state": {
+      "type": "local",
+      "path": "../purescript-bosun-state",
+      "dependencies": [
+        "argonaut-core",
+        "either",
         "foreign-object",
         "hawser",
         "maybe",
         "prelude",
-        "profunctor",
         "strings",
         "tuples"
       ]
@@ -1046,11 +1059,14 @@
       "dependencies": [
         "argonaut-core",
         "arrays",
+        "const",
+        "control",
         "either",
         "foldable-traversable",
         "foreign-object",
         "integers",
         "maybe",
+        "newtype",
         "numbers",
         "prelude",
         "strings",
