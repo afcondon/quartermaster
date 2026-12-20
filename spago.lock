@@ -712,12 +712,8 @@
       "bosun-protocol": {
         "path": "../bosun/protocol"
       },
-      "bosun-state": {
-        "path": "../purescript-bosun-state"
-      },
-      "hawser": {
-        "path": "../../purescript-hylograph-libs/purescript-hawser"
-      }
+      "bosun-state": "0.1.0",
+      "hawser": "0.1.1"
     }
   },
   "packages": {
@@ -820,8 +816,9 @@
       ]
     },
     "bosun-state": {
-      "type": "local",
-      "path": "../purescript-bosun-state",
+      "type": "registry",
+      "version": "0.1.0",
+      "integrity": "sha256-SYqizpE4ZN39/v1js3e4wedyTc9mQKMylNAyQ3SOqEA=",
       "dependencies": [
         "argonaut-core",
         "either",
@@ -1054,8 +1051,9 @@
       ]
     },
     "hawser": {
-      "type": "local",
-      "path": "../../purescript-hylograph-libs/purescript-hawser",
+      "type": "registry",
+      "version": "0.1.1",
+      "integrity": "sha256-LkH4baZX4TlJWx2KnuuH/adjBNxgJ6HZ1c0lbkHepNo=",
       "dependencies": [
         "argonaut-core",
         "arrays",

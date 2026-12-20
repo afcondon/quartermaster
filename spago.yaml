@@ -22,9 +22,7 @@ workspace:
       path: ../bosun/protocol
     # bosun-core also depends on bosun-state (Bosun's /state contract, its own
     # repository beside Bosun); declared for the same reason.
-    bosun-state:
-      path: ../purescript-bosun-state
+    bosun-state: "0.1.0"
     # bosun-state describes /state with Hawser (2026-11-16); path packages
     # are not registered transitively, so it is declared here too.
-    hawser:
-      path: ../../purescript-hylograph-libs/purescript-hawser
+    hawser: "0.1.1"
