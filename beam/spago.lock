@@ -1416,9 +1416,7 @@
       "bosun-protocol": {
         "path": "../../bosun/protocol"
       },
-      "bosun-state": {
-        "path": "../../purescript-bosun-state"
-      },
+      "bosun-state": "0.1.0",
       "codec": {
         "git": "https://github.com/garyb/purescript-codec.git",
         "ref": "v6.1.0",
@@ -1443,9 +1441,7 @@
       "foreign-object": {
         "path": "../../../purescript-backends/purerl-ports/foreign-object"
       },
-      "hawser": {
-        "path": "../../../purescript-hylograph-libs/purescript-hawser"
-      },
+      "hawser": "0.1.1",
       "parsing": {
         "path": "../../../purescript-backends/purerl-ports/parsing"
       },
@@ -1559,8 +1555,9 @@
       ]
     },
     "bosun-state": {
-      "type": "local",
-      "path": "../../purescript-bosun-state",
+      "type": "registry",
+      "version": "0.1.0",
+      "integrity": "sha256-SYqizpE4ZN39/v1js3e4wedyTc9mQKMylNAyQ3SOqEA=",
       "dependencies": [
         "argonaut-core",
         "either",
@@ -1773,8 +1770,9 @@
       ]
     },
     "hawser": {
-      "type": "local",
-      "path": "../../../purescript-hylograph-libs/purescript-hawser",
+      "type": "registry",
+      "version": "0.1.1",
+      "integrity": "sha256-LkH4baZX4TlJWx2KnuuH/adjBNxgJ6HZ1c0lbkHepNo=",
       "dependencies": [
         "argonaut-core",
         "arrays",
