@@ -5,7 +5,7 @@
 # the throwing ToNix.js that the flat layout required is gone.
 workspace:
   packageSet:
-    registry: 77.13.1
+    registry: 87.4.0
   backend:
     cmd: "true"
   extraPackages:
