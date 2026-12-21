@@ -10,7 +10,7 @@
 # node, with the BEAM (purerl, beam/) as the Node-free column that ships.
 workspace:
   packageSet:
-    registry: 77.13.1
+    registry: 87.4.0
   extraPackages:
     bosun-core:
       path: ../bosun/core
@@ -23,6 +23,3 @@ workspace:
     # bosun-core also depends on bosun-state (Bosun's /state contract, its own
     # repository beside Bosun); declared for the same reason.
     bosun-state: "0.1.0"
-    # bosun-state describes /state with Hawser (2026-11-16); path packages
-    # are not registered transitively, so it is declared here too.
-    hawser: "0.1.1"
