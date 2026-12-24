@@ -4,7 +4,7 @@
 # the DOT through `dot` to an SVG.
 workspace:
   packageSet:
-    registry: 87.4.0
+    registry: 88.0.0
   extraPackages:
     quartermaster-recipe-core:
       path: ../../core
