@@ -3,7 +3,7 @@
 # ToDocs uses. bin/docs.sh runs `spago run` here and captures the Markdown.
 workspace:
   packageSet:
-    registry: 87.4.0
+    registry: 88.0.0
   extraPackages:
     quartermaster-recipe-core:
       path: ../../core
